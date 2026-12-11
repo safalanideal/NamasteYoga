@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Namaste Yoga</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .video-call-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .video-call-btn:hover {
+      background: #1ea855;
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-call-btn svg {
+      flex-shrink: 0;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      background: #ff4444;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+
+    <!-- left Menu -->
+    <div class="menu-icon">
+      ☰
+    </div>
+    
+    <div class="heading-area">
+
+      <a href="index.html">
+        <img src="images/logo.png" class="brand-text" alt="Namaste Yoga">
+      </a>
+
+      <a href="ai.html" class="ai-button">
+        Try AI Yoga<br>
+        Teacher
+        <span class="arrow-icon">
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
+            <path d="M7 17L17 7M17 7H9M17 7V15"
+              stroke="white"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <picture>
+      <img src="/images/corporateyogaeffect.jpg" alt="Corporate Yoga Session" class="hero-image">
+    </picture>
+
+    <div class="intro-text">
+      <p>
+        <strong>Namaste Yoga</strong> is an online platform which provides free educational yoga content to users all over the world.
+      </p>
+      <p>
+        Our mission is to create more social awareness towards this ancient practice of yoga and it's immense health benefits.
+      </p>
+    </div>
+  </section>
+
+  <section class="yoga-pose-finder">
+    <span>Yoga Pose Finder</span>
+  </section>
+
+  <section>
+    <div class="finder-subtext">
+      <p>Tap on any health problem and instantly find out which yoga poses can help.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="problem-grid" id="problemGrid"></div>
+    <div class="poses-container" id="posesContainer"></div>
+    <nav class="posepagination" id="posepagination"></nav>
+  </section>
+
+  <section class="learning-section-card">
+    <span>Free Learning Section</span>
+  </section>
+
+  <section class="search-section">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search">
+      <button class="search-button">
+        <svg class="search-svg" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6" stroke="white" stroke-width="2.5" fill="none"/>
+          <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="video-learning-grid">
+    <div class="video-grid" id="videoGrid">
+      <!-- Video cards here... -->
+    </div>
+    <nav class="pagination" id="pagination"></nav>
+  </section>
+
+  <section class="explore-section">
+    <h2>How can we help you today?</h2>
+    <div class="explore-grid">
+      <!-- Explore cards here... -->
+    </div>
+  </section>
+
+  <section>
+    <picture>
+      <img src="/images/treepose.png" alt="tree pose" class="treepose">
+    </picture>
+
+    <h2 class="personalized-section-card">
+      <span class="title-line-1">Personalized Yoga</span>
+      <span class="title-line-2">Workout and Diet Plan</span>
+    </h2>
+
+    <div class="personalized-subtext">
+      <p>To achieve your health and fitness goals...</p>
+      <!-- Rest of content... -->
+    </div>
+
+    <a href="#personalized-plan" class="cta-button">
+      Order a Personalized <br>
+      Yoga Workout & Diet Plan
+    </a>
+  </section>
+
+  <section class="problems-search-section">
+    <div class="problems-search-container">
+      <input type="text" class="search-input" placeholder="Search">
+      <button class="problems-search-button">
+        <svg class="problems-search-svg" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6" stroke="white" stroke-width="2.5" fill="none"/>
+          <line x1="14.5" y1="14.5" x2="20" y2="20" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- VIDEO CALL BUTTON - Fixed to bottom-right -->
+  <a href="#" class="video-call-btn" id="videoCallBtn">
+    <span class="pulse-dot"></span>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14v-4z" fill="white" opacity="0.9"/>
+      <rect x="3" y="5" width="12" height="14" rx="2" stroke="white" stroke-width="2.5" fill="none"/>
+    </svg>
+    Video Call
+  </a>
+
+  <script src="javascript/homepage/posefinder.js"></script>
+  <script src="javascript/homepage/videos.js"></script>
+  <script src="javascript/homepage/script.js"></script>
+</body>
+</html>
