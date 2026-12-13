@@ -18,14 +18,8 @@ function stopPreview(card) {
   }
 }
 
-/* desktop hover delegation */
-videoSection.addEventListener("mouseover", (e) => {
-  if (window.innerWidth <= 768) return;
-
-  const card = e.target.closest(".video-card");
-  if (!card) return;
-
-  if (currentPlaying === card) return;
+function startPreview(card) {
+  if (!card || currentPlaying === card) return;
 
   if (currentPlaying) {
     stopPreview(currentPlaying);
@@ -34,9 +28,24 @@ videoSection.addEventListener("mouseover", (e) => {
   const video = card.querySelector(".preview-video");
   if (!video) return;
 
+  video.muted = true;
+  if (video.readyState === 0) {
+    video.load();
+  }
+
   card.classList.add("playing");
   video.play().catch(() => {});
   currentPlaying = card;
+}
+
+/* desktop hover delegation */
+videoSection.addEventListener("mouseover", (e) => {
+  if (window.innerWidth <= 768) return;
+
+  const card = e.target.closest(".video-card");
+  if (!card) return;
+
+  startPreview(card);
 });
 
 videoSection.addEventListener("mouseout", (e) => {
@@ -50,6 +59,37 @@ videoSection.addEventListener("mouseout", (e) => {
   stopPreview(card);
 });
 
+/* mobile: play the card that scrolls into view, no tap needed */
+const mobileObserver = new IntersectionObserver(
+  (entries) => {
+    if (window.innerWidth > 768) return;
+
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        startPreview(entry.target);
+      } else if (currentPlaying === entry.target) {
+        stopPreview(entry.target);
+      }
+    });
+  },
+  { threshold: 0.6 }
+);
+
+function observeCards() {
+  videoSection
+    .querySelectorAll(".video-card")
+    .forEach((card) => mobileObserver.observe(card));
+}
+
+/* cards are rendered by videos.js on DOMContentLoaded,
+   and re-rendered when the page changes */
+document.addEventListener("DOMContentLoaded", observeCards);
+
+new MutationObserver(observeCards).observe(videoSection, {
+  childList: true,
+  subtree: true,
+});
+
 /* mobile touch */
 videoSection.addEventListener("touchstart", (e) => {
   if (window.innerWidth > 768) return;
@@ -58,18 +98,7 @@ videoSection.addEventListener("touchstart", (e) => {
   if (!card) return;
 
   touchMoved = false;
-
-  if (currentPlaying && currentPlaying !== card) {
-    stopPreview(currentPlaying);
-  }
-
-  const video = card.querySelector(".preview-video");
-  if (!video) return;
-
-  card.classList.add("playing");
-  video.play().catch(() => {});
-  currentPlaying = card;
-
+  startPreview(card);
 }, { passive: true });
 
 videoSection.addEventListener("touchmove", () => {
